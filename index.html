@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kindergarten De Pétion-Ville — École Maternelle · Pétion-Ville, Haïti</title>
+  <meta name="description" content="École maternelle de qualité au cœur de Pétion-Ville. Éveil, langues, activités ludiques. Inscriptions 2026–2027 ouvertes. Camp d'été."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Nunito',system-ui,sans-serif;background:#FEFEFE;color:#1A1A2E;overflow-x:hidden;line-height:1.65;}
+
+    /* ── PALETTE ── */
+    :root{
+      --rouge:   #F44336;
+      --rouge-p: #FFF3F3;
+      --jaune:   #FFD600;
+      --jaune-p: #FFFDE7;
+      --bleu:    #2979FF;
+      --bleu-p:  #E3F2FD;
+      --vert:    #00C853;
+      --vert-p:  #E8F5E9;
+      --violet:  #7C4DFF;
+      --violet-p:#F3E5F5;
+      --orange:  #FF6D00;
+      --orange-p:#FFF3E0;
+      --sombre:  #1A1A2E;
+      --gris:    #F5F5F5;
+      --texte-m: #666;
+    }
+
+    /* ── NAV ── */
+    /* ── NAV DYNAMIQUE ── */
+    .nav{
+      position:sticky;top:0;z-index:200;
+      background:linear-gradient(135deg,#1A1A2E 0%,#2D2D5E 100%);
+      box-shadow:0 4px 24px rgba(0,0,0,.25);
+    }
+    /* Barre arc-en-ciel animée en bas */
+    .nav::after{
+      content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+      background:linear-gradient(90deg,var(--rouge),var(--orange),var(--jaune),var(--vert),var(--bleu),var(--violet),var(--rouge));
+      background-size:200% 100%;
+      animation:rainbow-slide 3s linear infinite;
+    }
+    @keyframes rainbow-slide{0%{background-position:0% 0;}100%{background-position:200% 0;}}
+    .nav__inner{
+      max-width:1160px;margin:0 auto;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 clamp(16px,4vw,40px);height:76px;
+    }
+    .nav__brand{display:flex;align-items:center;gap:14px;cursor:pointer;text-decoration:none;}
+    .nav__logo{
+      width:54px;height:54px;border-radius:18px;
+      background:linear-gradient(135deg,var(--rouge),var(--jaune),var(--vert),var(--bleu),var(--violet));
+      background-size:300% 300%;
+      display:flex;align-items:center;justify-content:center;font-size:28px;
+      box-shadow:0 6px 20px rgba(244,67,54,.4);flex-shrink:0;
+      animation:logo-rainbow 4s ease-in-out infinite;
+    }
+    @keyframes logo-rainbow{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+    .nav__brand-block{display:flex;flex-direction:column;justify-content:center;}
+    .nav__name{font-family:'Baloo 2',sans-serif;font-size:clamp(15px,2vw,20px);font-weight:800;color:#fff;line-height:1.15;}
+    .nav__name .rainbow-text{
+      background:linear-gradient(90deg,#FF6B6B,#FFD93D,#6BCB77,#4D96FF,#C77DFF);
+      background-size:200% auto;
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      animation:text-shimmer 3s linear infinite;
+    }
+    @keyframes text-shimmer{0%{background-position:0% center;}100%{background-position:200% center;}}
+    .nav__sub{font-size:10px;color:rgba(255,255,255,.45);font-weight:600;letter-spacing:.05em;margin-top:2px;}
+    /* Niveaux pills mini */
+    .nav__pills{display:flex;gap:5px;margin-top:3px;}
+    .nav__pill{
+      padding:2px 8px;border-radius:100px;font-size:9px;font-weight:800;
+    }
+    .nav__pill.p1{background:rgba(244,67,54,.25);color:#FF6B6B;}
+    .nav__pill.p2{background:rgba(0,200,83,.2);color:#69F0AE;}
+    .nav__pill.p3{background:rgba(41,121,255,.2);color:#82B1FF;}
+    .nav__links{display:flex;gap:3px;align-items:center;}
+    .nav__link{
+      font-size:13px;font-weight:600;color:rgba(255,255,255,.65);
+      padding:7px 14px;border-radius:8px;border:none;
+      background:transparent;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;
+    }
+    .nav__link:hover{background:rgba(255,255,255,.1);color:#fff;}
+    .nav__link.active{
+      background:rgba(255,255,255,.12);color:#fff;font-weight:700;
+    }
+    .nav__link[id="nl-camp"].active,
+    .nav__link[id="nl-camp"]:hover{
+      background:rgba(255,109,0,.25);color:#FFAB40;
+    }
+    .nav__cta{
+      padding:10px 20px;
+      background:linear-gradient(135deg,var(--rouge),var(--orange));
+      color:#fff;border:none;border-radius:8px;font-weight:800;
+      cursor:pointer;font-size:13px;font-family:'Nunito',sans-serif;
+      box-shadow:0 4px 16px rgba(244,67,54,.35);margin-left:8px;transition:all .2s;
+      position:relative;overflow:hidden;
+    }
+    .nav__cta::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(135deg,transparent 30%,rgba(255,255,255,.15) 50%,transparent 70%);
+      transform:translateX(-100%);transition:transform .4s;
+    }
+    .nav__cta:hover::after{transform:translateX(100%);}
+    .nav__cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(244,67,54,.45);}
+    .nav__burger{display:none;background:none;border:none;font-size:28px;cursor:pointer;color:#fff;}
+    .nav__mobile{
+      display:none;
+      background:linear-gradient(135deg,#1A1A2E,#2D2D5E);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding:8px 20px 16px;
+    }
+    .nav__mobile button{
+      display:block;width:100%;padding:13px 0;text-align:left;background:none;border:none;
+      border-bottom:1px solid rgba(255,255,255,.07);
+      font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;
+      color:rgba(255,255,255,.7);cursor:pointer;
+    }
+
+    /* ── PAGES ── */
+    .page{display:none;}
+    .page.active{display:block;}
+
+    /* ── HERO ── */
+    .hero{
+      min-height:100vh;background:#fff;
+      display:flex;flex-direction:column;justify-content:center;
+      padding:clamp(80px,10vw,120px) clamp(16px,5vw,60px) clamp(60px,8vw,100px);
+      position:relative;overflow:hidden;
+    }
+    /* Bulles animées */
+    .bubble{position:absolute;border-radius:50%;opacity:.1;pointer-events:none;animation:bubble-float 7s ease-in-out infinite;}
+    .bubble.b1{width:320px;height:320px;background:var(--rouge);top:-80px;left:-80px;animation-delay:0s;}
+    .bubble.b2{width:220px;height:220px;background:var(--jaune);top:15%;right:8%;animation-delay:1.2s;}
+    .bubble.b3{width:180px;height:180px;background:var(--bleu);bottom:12%;left:8%;animation-delay:2.4s;}
+    .bubble.b4{width:260px;height:260px;background:var(--vert);bottom:-60px;right:-60px;animation-delay:.8s;}
+    .bubble.b5{width:120px;height:120px;background:var(--violet);top:55%;left:42%;animation-delay:1.8s;}
+    .bubble.b6{width:90px;height:90px;background:var(--orange);top:30%;left:25%;animation-delay:3s;}
+    @keyframes bubble-float{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-24px) scale(1.04);}}
+
+    .hero__inner{
+      max-width:1160px;margin:0 auto;width:100%;
+      display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;
+      position:relative;z-index:1;
+    }
+    .hero__badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:linear-gradient(135deg,var(--rouge),var(--violet));color:#fff;
+      padding:7px 18px;border-radius:100px;font-size:12px;font-weight:800;
+      margin-bottom:22px;box-shadow:0 4px 16px rgba(244,67,54,.25);
+    }
+    .hero h1{
+      font-family:'Baloo 2',sans-serif;
+      font-size:clamp(40px,6.5vw,80px);
+      font-weight:800;color:var(--sombre);line-height:1.05;
+      margin-bottom:18px;letter-spacing:-.02em;
+    }
+    .hero h1 .w1{color:var(--rouge);}
+    .hero h1 .w2{color:var(--bleu);}
+    .hero h1 .w3{color:var(--vert);}
+    .hero__sub{font-size:clamp(15px,1.8vw,18px);color:var(--texte-m);margin-bottom:32px;max-width:480px;line-height:1.75;}
+    .hero__stars{display:flex;align-items:center;gap:8px;margin-bottom:28px;}
+    .stars{font-size:20px;letter-spacing:2px;}
+    .stars-text{font-size:13px;font-weight:700;color:var(--texte-m);}
+    .hero__ctas{display:flex;gap:12px;flex-wrap:wrap;}
+    .btn-primary{
+      padding:14px 30px;
+      background:linear-gradient(135deg,var(--rouge),var(--orange));
+      color:#fff;border:none;border-radius:100px;font-size:15px;font-weight:800;
+      cursor:pointer;font-family:'Nunito',sans-serif;
+      box-shadow:0 8px 28px rgba(244,67,54,.3);transition:all .25s;
+    }
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(244,67,54,.4);}
+    .btn-secondary{
+      padding:14px 30px;background:#fff;color:var(--sombre);
+      border:2px solid #E0E0E0;border-radius:100px;font-size:15px;font-weight:700;
+      cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;
+    }
+    .btn-secondary:hover{border-color:#999;color:var(--sombre);}
+
+    /* Illustration droite */
+    .hero__illo{display:flex;flex-direction:column;gap:14px;align-items:center;}
+    .shapes-row{display:flex;gap:10px;justify-content:center;}
+    .shape{
+      border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font-size:30px;flex-shrink:0;
+      animation:shape-bounce 2.8s ease-in-out infinite;
+      box-shadow:0 8px 24px rgba(0,0,0,.12);
+    }
+    .shape.sh1{width:86px;height:86px;background:linear-gradient(135deg,#FF5252,#FF1744);animation-delay:0s;}
+    .shape.sh2{width:70px;height:70px;background:linear-gradient(135deg,#FFD740,#FFC400);animation-delay:.25s;}
+    .shape.sh3{width:94px;height:94px;background:linear-gradient(135deg,#448AFF,#2979FF);animation-delay:.5s;}
+    .shape.sh4{width:76px;height:76px;background:linear-gradient(135deg,#69F0AE,#00C853);animation-delay:.75s;}
+    .shape.sh5{width:82px;height:82px;background:linear-gradient(135deg,#EA80FC,#7C4DFF);animation-delay:1s;}
+    .shape.sh6{width:72px;height:72px;background:linear-gradient(135deg,#FFAB40,#FF6D00);animation-delay:1.25s;}
+    @keyframes shape-bounce{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-16px) rotate(6deg);}}
+
+    /* Info card */
+    .info-card{
+      background:linear-gradient(135deg,var(--sombre),#2D2D5E);
+      border-radius:20px;padding:20px 24px;width:100%;max-width:320px;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .info-card__title{font-size:13px;font-weight:800;color:#fff;margin-bottom:12px;}
+    .info-pill{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:5px 13px;border-radius:100px;font-size:12px;font-weight:800;
+      margin:3px;cursor:default;
+    }
+
+    /* ── SECTIONS ── */
+    .section{padding:clamp(60px,8vw,96px) clamp(16px,5vw,60px);}
+    .section--gris{background:var(--gris);}
+    .section--sombre{background:var(--sombre);}
+    .section--summer{background:linear-gradient(135deg,#FF6D00,#FF8F00,#FFB300);}
+    .s-inner{max-width:1160px;margin:0 auto;}
+    .s-eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;display:block;}
+    .s-title{font-family:'Baloo 2',sans-serif;font-size:clamp(28px,4.5vw,50px);font-weight:800;color:var(--sombre);line-height:1.1;margin-bottom:14px;}
+    .s-title.--white{color:#fff;}
+    .s-sub{color:var(--texte-m);font-size:16px;max-width:560px;}
+    .s-sub.--white{color:rgba(255,255,255,.75);}
+    .deco-dots{display:flex;gap:6px;margin-bottom:16px;}
+    .deco-dot{width:10px;height:10px;border-radius:50%;}
+
+    /* ── SERVICE CARDS ── */
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:40px;}
+    .svc-card{
+      border-radius:22px;padding:30px 24px;
+      transition:transform .25s,box-shadow .25s;cursor:default;
+      position:relative;overflow:hidden;
+    }
+    .svc-card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 20px 50px rgba(0,0,0,.1);}
+    .svc-card__emoji{font-size:46px;margin-bottom:14px;display:block;animation:wiggle 4s ease-in-out infinite;}
+    @keyframes wiggle{0%,90%,100%{transform:rotate(0);}92%{transform:rotate(-8deg);}96%{transform:rotate(8deg);}}
+    .svc-card__title{font-family:'Baloo 2',sans-serif;font-size:19px;font-weight:800;margin-bottom:8px;}
+    .svc-card__text{font-size:14px;line-height:1.7;opacity:.8;}
+    .svc-card.--rouge{background:#FFF3F3;color:#B71C1C;}.svc-card.--rouge .svc-card__emoji{animation-delay:0s;}
+    .svc-card.--jaune{background:#FFFDE7;color:#E65100;}.svc-card.--jaune .svc-card__emoji{animation-delay:.5s;}
+    .svc-card.--bleu{background:#E3F2FD;color:#0D47A1;}.svc-card.--bleu .svc-card__emoji{animation-delay:1s;}
+    .svc-card.--vert{background:#E8F5E9;color:#1B5E20;}.svc-card.--vert .svc-card__emoji{animation-delay:1.5s;}
+    .svc-card.--violet{background:#F3E5F5;color:#4A148C;}.svc-card.--violet .svc-card__emoji{animation-delay:2s;}
+    .svc-card.--orange{background:#FFF3E0;color:#BF360C;}.svc-card.--orange .svc-card__emoji{animation-delay:2.5s;}
+
+    /* ── CAMP D'ÉTÉ ── */
+    .camp-hero{
+      background:linear-gradient(135deg,#FF6D00,#FF8F00,#FFD600);
+      padding:clamp(60px,9vw,100px) clamp(16px,5vw,60px);
+      position:relative;overflow:hidden;
+    }
+    .camp-hero::before{
+      content:'☀️🏖️🌊⭐🎯🏄🎨🎭🌈🎪';
+      position:absolute;top:0;left:0;right:0;
+      font-size:30px;opacity:.08;letter-spacing:24px;
+      white-space:nowrap;overflow:hidden;padding:10px 0;
+    }
+    .camp-inner{max-width:1160px;margin:0 auto;position:relative;}
+    .camp-tag{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(255,255,255,.25);color:#fff;
+      padding:7px 18px;border-radius:100px;
+      font-size:12px;font-weight:800;margin-bottom:20px;
+      border:1px solid rgba(255,255,255,.4);letter-spacing:.06em;
+    }
+    .camp-title{
+      font-family:'Baloo 2',sans-serif;
+      font-size:clamp(36px,6vw,72px);
+      font-weight:800;color:#fff;line-height:1.05;margin-bottom:14px;
+    }
+    .camp-sub{font-size:clamp(15px,1.8vw,18px);color:rgba(255,255,255,.9);margin-bottom:36px;max-width:600px;}
+    .camp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:44px;}
+    .camp-card{
+      background:rgba(255,255,255,.15);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,.3);
+      border-radius:20px;padding:24px 20px;
+      transition:transform .25s,background .25s;cursor:default;
+    }
+    .camp-card:hover{transform:translateY(-5px);background:rgba(255,255,255,.22);}
+    .camp-card__emoji{font-size:40px;margin-bottom:12px;display:block;}
+    .camp-card__title{font-family:'Baloo 2',sans-serif;font-size:17px;font-weight:800;color:#fff;margin-bottom:6px;}
+    .camp-card__text{font-size:13px;color:rgba(255,255,255,.85);line-height:1.65;}
+    .camp-dates{
+      display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;
+    }
+    .camp-date-pill{
+      background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4);
+      color:#fff;padding:8px 18px;border-radius:100px;font-size:13px;font-weight:800;
+    }
+    .camp-inscription{
+      margin-top:36px;background:rgba(255,255,255,.92);border-radius:20px;padding:28px 32px;
+    }
+    .camp-inscription h3{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:800;color:var(--sombre);margin-bottom:20px;}
+    .ci-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .ci-field{}
+    .ci-field label{display:block;font-size:11px;font-weight:800;color:var(--texte-m);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;}
+    .ci-field input,.ci-field select,.ci-field textarea{
+      width:100%;padding:11px 16px;border:2px solid #E0E0E0;border-radius:10px;
+      font-size:14px;font-family:'Nunito',sans-serif;color:var(--sombre);
+      outline:none;transition:border-color .2s;background:#FAFAFA;
+    }
+    .ci-field input:focus,.ci-field select:focus,.ci-field textarea:focus{border-color:var(--orange);}
+    .ci-full{grid-column:1/-1;}
+    .btn-camp{
+      width:100%;padding:14px;margin-top:8px;
+      background:linear-gradient(135deg,var(--rouge),var(--orange));
+      color:#fff;border:none;border-radius:100px;
+      font-size:15px;font-weight:800;cursor:pointer;
+      font-family:'Nunito',sans-serif;
+      box-shadow:0 6px 20px rgba(244,67,54,.3);transition:all .2s;
+    }
+    .btn-camp:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(244,67,54,.4);}
+    .camp-ok{display:none;text-align:center;padding:24px 0;}
+    .camp-ok__icon{font-size:52px;margin-bottom:10px;}
+    .camp-ok__title{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:800;color:var(--orange);margin-bottom:8px;}
+    .camp-ok__text{font-size:14px;color:var(--texte-m);}
+
+    /* ── STATS ── */
+    .stats-bar{
+      background:var(--sombre);
+      padding:clamp(28px,4vw,40px) clamp(16px,5vw,60px);
+    }
+    .stats-inner{
+      max-width:1160px;margin:0 auto;
+      display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    }
+    .stat{text-align:center;padding:0 16px;border-right:1px solid rgba(255,255,255,.1);}
+    .stat:last-child{border-right:none;}
+    .stat__num{
+      font-family:'Baloo 2',sans-serif;font-size:clamp(32px,4vw,48px);
+      font-weight:800;line-height:1;display:block;
+      background:linear-gradient(135deg,var(--jaune),var(--orange));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .stat__lbl{font-size:12px;color:rgba(255,255,255,.5);margin-top:4px;display:block;font-weight:600;}
+
+    /* ── NEWSLETTER ── */
+    .nl-section{
+      background:linear-gradient(135deg,#1A1A2E,#2D2D5E);
+      padding:clamp(56px,8vw,88px) clamp(16px,5vw,60px);
+      position:relative;overflow:hidden;
+    }
+    .nl-section::before{
+      content:'';position:absolute;inset:0;
+      background-image:radial-gradient(circle,rgba(255,255,255,.03) 1px,transparent 1px);
+      background-size:28px 28px;
+    }
+    .nl-inner{max-width:580px;margin:0 auto;text-align:center;position:relative;}
+    .nl-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(255,214,0,.15);border:1px solid rgba(255,214,0,.3);
+      color:var(--jaune);padding:6px 18px;border-radius:100px;
+      font-size:11px;font-weight:800;margin-bottom:18px;letter-spacing:.08em;text-transform:uppercase;
+    }
+    .nl-title{font-family:'Baloo 2',sans-serif;font-size:clamp(26px,4vw,40px);font-weight:800;color:#fff;margin-bottom:10px;}
+    .nl-sub{color:rgba(255,255,255,.55);margin-bottom:24px;font-size:15px;}
+    .nl-form{
+      display:flex;border-radius:100px;overflow:hidden;
+      border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);
+    }
+    .nl-input{
+      flex:1;padding:14px 22px;background:transparent;border:none;
+      color:#fff;font-size:14px;font-family:'Nunito',sans-serif;outline:none;
+    }
+    .nl-input::placeholder{color:rgba(255,255,255,.35);}
+    .nl-btn{
+      padding:14px 26px;background:linear-gradient(135deg,var(--rouge),var(--orange));
+      color:#fff;border:none;font-size:14px;font-weight:800;cursor:pointer;
+      font-family:'Nunito',sans-serif;white-space:nowrap;transition:opacity .2s;
+    }
+    .nl-btn:hover{opacity:.88;}
+    .nl-ok{display:none;color:#fff;padding:14px 0;font-size:16px;font-weight:700;}
+    .nl-note{font-size:11px;color:rgba(255,255,255,.3);margin-top:12px;}
+
+    /* ── CONTACT ── */
+    .contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:52px;align-items:start;}
+    .contact-left h2{font-family:'Baloo 2',sans-serif;font-size:28px;font-weight:800;color:var(--sombre);margin-bottom:24px;}
+    .cinfo{display:flex;gap:16px;margin-bottom:20px;align-items:flex-start;}
+    .cinfo__icon{
+      width:44px;height:44px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:20px;flex-shrink:0;
+    }
+    .cinfo__label{font-size:11px;color:var(--texte-m);text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px;font-weight:700;}
+    .cinfo__value{font-size:14px;font-weight:600;color:var(--sombre);}
+    .social-row{display:flex;gap:10px;margin-top:20px;}
+    .social-btn{
+      display:inline-flex;align-items:center;gap:7px;
+      padding:9px 18px;border-radius:100px;font-size:13px;font-weight:700;
+      text-decoration:none;transition:all .2s;border:none;cursor:pointer;font-family:'Nunito',sans-serif;
+    }
+    .social-btn:hover{transform:translateY(-2px);}
+    .social-btn--ig{background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF);color:#fff;}
+    .social-btn--tel{background:var(--vert);color:#fff;}
+    .contact-form-box{
+      background:#fff;border-radius:20px;padding:32px;
+      box-shadow:0 8px 40px rgba(0,0,0,.08);border:1px solid #F0F0F0;
+    }
+    .cf-title{font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:800;color:var(--sombre);margin-bottom:20px;}
+    .fg{margin-bottom:13px;}
+    .fg label{display:block;font-size:11px;font-weight:800;color:var(--texte-m);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
+    .fg input,.fg select,.fg textarea{
+      width:100%;padding:11px 14px;border:2px solid #E8E8E8;border-radius:10px;
+      font-size:14px;font-family:'Nunito',sans-serif;color:var(--sombre);
+      outline:none;transition:border-color .2s;background:#FAFAFA;
+    }
+    .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--rouge);background:#fff;}
+    .fg textarea{min-height:90px;resize:vertical;}
+    .fg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .btn-cf{
+      width:100%;padding:13px;
+      background:linear-gradient(135deg,var(--rouge),var(--orange));
+      color:#fff;border:none;border-radius:100px;
+      font-size:15px;font-weight:800;cursor:pointer;
+      font-family:'Nunito',sans-serif;margin-top:4px;transition:all .2s;
+    }
+    .btn-cf:hover{transform:translateY(-1px);}
+    .cf-ok{display:none;text-align:center;padding:28px 0;}
+    .cf-ok__icon{font-size:48px;margin-bottom:10px;}
+    .cf-ok__title{font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:800;color:var(--rouge);margin-bottom:6px;}
+    .cf-ok__text{font-size:13px;color:var(--texte-m);}
+
+    /* ── À PROPOS ── */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+    .big-illo{
+      border-radius:24px;min-height:360px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:100px;position:relative;overflow:hidden;
+      box-shadow:0 16px 48px rgba(0,0,0,.12);
+    }
+    .big-illo.--gradient{background:linear-gradient(135deg,var(--rouge),var(--violet));}
+    .big-illo.--summer{background:linear-gradient(135deg,var(--orange),var(--jaune));}
+
+    /* ── MENTIONS ── */
+    .legal-h{background:var(--sombre);padding:clamp(48px,7vw,80px) clamp(16px,5vw,60px);}
+    .legal-h h1{font-family:'Baloo 2',sans-serif;font-size:clamp(28px,4vw,48px);font-weight:800;color:#fff;margin-bottom:8px;}
+    .legal-h p{color:rgba(255,255,255,.4);font-size:13px;}
+    .legal-b{max-width:800px;margin:0 auto;padding:clamp(36px,5vw,64px) clamp(16px,4vw,48px);}
+    .legal-s{margin-bottom:30px;}
+    .legal-s h2{font-family:'Baloo 2',sans-serif;font-size:18px;font-weight:800;color:var(--sombre);margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #F0F0F0;}
+    .legal-s p,.legal-s li{color:var(--texte-m);font-size:14px;line-height:1.8;margin-bottom:8px;}
+    .legal-s ul{padding-left:18px;}
+    .legal-s strong{color:var(--sombre);}
+    .legal-badge{display:inline-flex;align-items:center;gap:8px;background:var(--rouge-p);color:var(--rouge);padding:9px 16px;border-radius:100px;font-size:12px;font-weight:800;margin-top:8px;}
+
+    /* ── CTA ── */
+    .cta-section{
+      background:linear-gradient(135deg,var(--sombre),#2D2D5E);
+      padding:clamp(64px,9vw,100px) clamp(16px,5vw,60px);
+      text-align:center;position:relative;overflow:hidden;
+    }
+    .cta-section::before{
+      content:'⭐🎨🌈🎯🎵🎪🎭⭐🎨🌈🎯🎵🎪🎭⭐';
+      position:absolute;top:14px;left:0;right:0;font-size:22px;opacity:.06;
+      letter-spacing:20px;white-space:nowrap;overflow:hidden;
+    }
+    .cta-section h2{font-family:'Baloo 2',sans-serif;font-size:clamp(28px,4.5vw,52px);font-weight:800;color:#fff;margin-bottom:12px;position:relative;}
+    .cta-section p{color:rgba(255,255,255,.6);margin-bottom:28px;font-size:17px;position:relative;}
+
+    /* ── MODAL INSCRIPTION ── */
+    .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px);}
+    .modal-bg.open{display:flex;}
+    .modal{background:#fff;border-radius:20px;padding:32px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 32px 80px rgba(0,0,0,.25);}
+    .modal-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;}
+    .modal-title{font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:800;color:var(--sombre);}
+    .modal-sub{font-size:12px;color:var(--texte-m);}
+    .modal-close{background:none;border:none;font-size:24px;cursor:pointer;color:#aaa;line-height:1;}
+    /* Stepper arc-en-ciel */
+    .stepper{display:flex;gap:4px;margin-bottom:22px;}
+    .sb{flex:1;}
+    .sb__line{height:4px;border-radius:2px;background:#F0F0F0;margin-bottom:5px;transition:background .3s;}
+    .sb__lbl{font-size:9px;text-align:center;color:#aaa;}
+    .sb__lbl.active{font-weight:800;}
+    .sb:nth-child(1) .sb__line.active{background:var(--rouge);}
+    .sb:nth-child(2) .sb__line.active{background:var(--orange);}
+    .sb:nth-child(3) .sb__line.active{background:var(--jaune);}
+    .sb:nth-child(4) .sb__line.active{background:var(--vert);}
+    .sb:nth-child(5) .sb__line.active{background:var(--bleu);}
+    .sb:nth-child(1) .sb__lbl.active{color:var(--rouge);}
+    .sb:nth-child(2) .sb__lbl.active{color:var(--orange);}
+    .sb:nth-child(3) .sb__lbl.active{color:var(--jaune);}
+    .sb:nth-child(4) .sb__lbl.active{color:var(--vert);}
+    .sb:nth-child(5) .sb__lbl.active{color:var(--bleu);}
+    .fs{display:none;}
+    .fs.active{display:block;}
+    .ff{margin-bottom:12px;}
+    .ff label{display:block;font-size:11px;font-weight:800;color:var(--texte-m);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
+    .ff label .req{color:var(--rouge);}
+    .ff input,.ff select,.ff textarea{width:100%;padding:10px 14px;border:2px solid #E8E8E8;border-radius:9px;font-size:14px;font-family:'Nunito',sans-serif;color:var(--sombre);outline:none;transition:border-color .2s;background:#FAFAFA;}
+    .ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--rouge);background:#fff;}
+    .ff textarea{min-height:72px;resize:vertical;}
+    .ff-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .fcheck{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:9px;background:#FAFAFA;border:2px solid #F0F0F0;margin-bottom:9px;}
+    .fcheck input[type=checkbox]{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:var(--rouge);}
+    .fcheck label{font-size:12px;line-height:1.5;cursor:pointer;}
+    .fcheck label strong{display:block;font-size:13px;margin-bottom:2px;}
+    .fnote{font-size:12px;color:var(--texte-m);margin-bottom:12px;line-height:1.5;}
+    .fhr{border:none;border-top:1px solid #F0F0F0;margin:14px 0;}
+    .form-nav{display:flex;justify-content:space-between;margin-top:22px;}
+    .btn-prev{padding:10px 22px;background:#fff;border:2px solid #E0E0E0;color:var(--texte-m);border-radius:100px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;}
+    .btn-next-m{padding:10px 26px;background:linear-gradient(135deg,var(--rouge),var(--orange));color:#fff;border:none;border-radius:100px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;}
+    .btn-send-m{padding:10px 26px;background:linear-gradient(135deg,var(--vert),#00BFA5);color:#fff;border:none;border-radius:100px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;}
+    .enroll-ok{display:none;text-align:center;padding:32px 0;}
+    .enroll-ok__icon{font-size:60px;margin-bottom:12px;}
+    .enroll-ok__title{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:800;color:var(--rouge);margin-bottom:10px;}
+    .enroll-ok__text{color:var(--texte-m);font-size:14px;line-height:1.7;margin-bottom:22px;}
+
+    /* ── FOOTER ── */
+    .footer{background:var(--sombre);color:rgba(255,255,255,.55);}
+    .footer__top{
+      max-width:1160px;margin:0 auto;
+      display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;
+      padding:clamp(48px,6vw,72px) clamp(16px,5vw,60px) 36px;
+    }
+    .footer-logo-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+    .footer-logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--rouge),var(--violet));display:flex;align-items:center;justify-content:center;font-size:22px;}
+    .footer-name{font-family:'Baloo 2',sans-serif;color:#fff;font-size:18px;font-weight:800;}
+    .footer-name span{background:linear-gradient(90deg,var(--rouge),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .footer-tagline{font-size:13px;opacity:.45;line-height:1.65;margin-bottom:16px;}
+    .footer-stefi{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:8px 16px;border-radius:100px;font-size:12px;font-weight:700;color:rgba(255,255,255,.65);text-decoration:none;transition:all .2s;}
+    .footer-stefi:hover{background:rgba(255,255,255,.14);color:#fff;}
+    .footer-col h4{color:#fff;font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:14px;}
+    .footer-col button,.footer-col a{display:block;font-size:13px;margin-bottom:10px;background:none;border:none;color:rgba(255,255,255,.45);cursor:pointer;font-family:'Nunito',sans-serif;text-align:left;padding:0;text-decoration:none;transition:color .2s;}
+    .footer-col button:hover,.footer-col a:hover{color:#fff;}
+    .footer__bottom{max-width:1160px;margin:0 auto;padding:18px clamp(16px,5vw,60px);border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;opacity:.3;}
+
+    /* Responsive */
+    @media(max-width:960px){
+      .hero__inner,.two-col,.contact-grid{grid-template-columns:1fr;}
+      .stats-inner{grid-template-columns:1fr 1fr;}
+      .stat:nth-child(2){border-right:none;}
+      .stat:nth-child(3){border-top:1px solid rgba(255,255,255,.1);}
+      .footer__top{grid-template-columns:1fr 1fr;}
+      .ci-grid{grid-template-columns:1fr;}
+    }
+    @media(max-width:700px){
+      .nav__links{display:none;}
+      .nav__burger{display:block;}
+      .ff-row,.fg-row{grid-template-columns:1fr;}
+      .footer__top{grid-template-columns:1fr;}
+      .shapes-row{flex-wrap:wrap;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="nav">
+  <div class="nav__inner">
+    <div class="nav__brand" onclick="goPage('accueil')">
+      <div class="nav__logo">🌈</div>
+      <div class="nav__brand-block">
+        <div class="nav__name"><span class="rainbow-text">Kindergarten</span> De Pétion-Ville</div>
+        <div class="nav__pills">
+          <span class="nav__pill p1">🧸 Préscolaire</span>
+          <span class="nav__pill p2">✏️ 1ère Af</span>
+          <span class="nav__pill p3">📐 2ème Af</span>
+        </div>
+      </div>
+    </div>
+    <div class="nav__links">
+      <button class="nav__link active" id="nl-accueil"  onclick="goPage('accueil')">Accueil</button>
+      <button class="nav__link"        id="nl-services" onclick="goPage('services')">Nos services</button>
+      <button class="nav__link"        id="nl-camp"     onclick="goPage('camp')">🏖 Camp d'été</button>
+      <button class="nav__link"        id="nl-apropos"  onclick="goPage('apropos')">À propos</button>
+      <button class="nav__link"        id="nl-contact"  onclick="goPage('contact')">Contact</button>
+      <button class="nav__cta"                          onclick="openModal()">✏️ S'inscrire 2026–2027</button>
+    </div>
+    <button class="nav__burger" onclick="toggleMobile()">☰</button>
+  </div>
+  <div class="nav__mobile" id="navMobile">
+    <button onclick="goPage('accueil');toggleMobile()">Accueil</button>
+    <button onclick="goPage('services');toggleMobile()">Nos services</button>
+    <button onclick="goPage('camp');toggleMobile()">🏖 Camp d'été</button>
+    <button onclick="goPage('apropos');toggleMobile()">À propos</button>
+    <button onclick="goPage('contact');toggleMobile()">Contact</button>
+    <button onclick="openModal();toggleMobile()" style="color:var(--rouge);font-weight:800">✏️ S'inscrire 2026–2027 →</button>
+  </div>
+</nav>
+
+<!-- ═══ ACCUEIL ═══ -->
+<div class="page active" id="page-accueil">
+
+  <section class="hero">
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+    <div class="bubble b4"></div>
+    <div class="bubble b5"></div>
+    <div class="bubble b6"></div>
+    <div class="hero__inner">
+      <div>
+        <div class="hero__badge">🌈 Pétion-Ville · Haïti · Maternelle & Préscolaire</div>
+        <h1>
+          <span class="w1">Jouer.</span><br/>
+          <span class="w2">Apprendre.</span><br/>
+          <span class="w3">S'épanouir.</span>
+        </h1>
+        <p class="hero__sub">La maternelle de référence à Pétion-Ville. Un cadre chaleureux, coloré et sécurisé où vos tout-petits découvrent le monde avec joie, curiosité et bienveillance.</p>
+        <div class="hero__ctas">
+          <button class="btn-primary" onclick="openModal()">✏️ Inscrire mon enfant — 2026–2027</button>
+          <button class="btn-secondary" onclick="goPage('camp')">🏖 Voir le Camp d'été</button>
+        </div>
+      </div>
+      <div class="hero__illo">
+        <div class="shapes-row">
+          <div class="shape sh1">🎨</div>
+          <div class="shape sh2">⭐</div>
+          <div class="shape sh3">📚</div>
+        </div>
+        <div class="shapes-row" style="margin-top:10px">
+          <div class="shape sh4">🌱</div>
+          <div class="shape sh5">🎵</div>
+          <div class="shape sh6">🏆</div>
+        </div>
+        <div class="info-card">
+          <p class="info-card__title">✨ Nos niveaux — Rentrée 2026–2027</p>
+          <div>
+            <span class="info-pill" style="background:rgba(244,67,54,.2);color:#FF5252">🧸 Préscolaire</span>
+            <span class="info-pill" style="background:rgba(0,200,83,.2);color:#00E676">✏️ 1ère Année Af</span>
+            <span class="info-pill" style="background:rgba(41,121,255,.2);color:#448AFF">📐 2ème Année Af</span>
+          </div>
+          <p style="font-size:11px;color:rgba(255,255,255,.4);margin-top:12px;font-weight:600">📍 44 Rue Clerveaux, Pétion-Ville</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat"><span class="stat__num">🎨</span><span class="stat__lbl">Arts & Créativité</span></div>
+      <div class="stat"><span class="stat__num">3</span><span class="stat__lbl">Niveaux MENFP</span></div>
+      <div class="stat"><span class="stat__num">2</span><span class="stat__lbl">Langues : Créole & Français</span></div>
+      <div class="stat"><span class="stat__num">☀️</span><span class="stat__lbl">Camp d'été disponible</span></div>
+    </div>
+  </div>
+
+  <!-- Aperçu services -->
+  <section class="section">
+    <div class="s-inner">
+      <div class="deco-dots">
+        <div class="deco-dot" style="background:var(--rouge)"></div>
+        <div class="deco-dot" style="background:var(--jaune)"></div>
+        <div class="deco-dot" style="background:var(--vert)"></div>
+        <div class="deco-dot" style="background:var(--bleu)"></div>
+      </div>
+      <span class="s-eyebrow" style="color:var(--rouge)">Ce qu'on fait ici</span>
+      <h2 class="s-title">Des journées pleines<br/>de découvertes !</h2>
+      <p class="s-sub">Chaque jour, les enfants explorent, créent, chantent et apprennent dans la joie.</p>
+      <div class="services-grid">
+        <div class="svc-card --rouge"><span class="svc-card__emoji">🎨</span><h3 class="svc-card__title">Arts & Créativité</h3><p class="svc-card__text">Peinture, dessin, collage — les enfants expriment leur imagination et développent leur motricité fine à travers l'art haïtien.</p></div>
+        <div class="svc-card --bleu"><span class="svc-card__emoji">🗣️</span><h3 class="svc-card__title">Créole & Français</h3><p class="svc-card__text">Apprentissage bilingue dès le plus jeune âge. Comptines, histoires et conversations en créole et en français.</p></div>
+        <div class="svc-card --vert"><span class="svc-card__emoji">🔢</span><h3 class="svc-card__title">Éveil aux mathématiques</h3><p class="svc-card__text">Compter, trier, mesurer — les premières notions de logique et de mathématiques apprises de façon ludique et concrète.</p></div>
+        <div class="svc-card --jaune"><span class="svc-card__emoji">🎵</span><h3 class="svc-card__title">Musique & Rythme</h3><p class="svc-card__text">Chants haïtiens, percussions, danse — la musique développe la mémoire, la coordination et la confiance en soi.</p></div>
+        <div class="svc-card --violet"><span class="svc-card__emoji">🌱</span><h3 class="svc-card__title">Nature & Éveil</h3><p class="svc-card__text">Observer les plantes, découvrir les animaux, explorer l'environnement — éveiller la curiosité naturelle de chaque enfant.</p></div>
+        <div class="svc-card --orange"><span class="svc-card__emoji">🏃</span><h3 class="svc-card__title">Motricité & Jeux</h3><p class="svc-card__text">Jeux collectifs, parcours moteurs, sport adapté — un corps en mouvement pour un développement équilibré et épanoui.</p></div>
+      </div>
+      <div style="text-align:center;margin-top:36px">
+        <button class="btn-primary" onclick="goPage('services')">Voir tous nos services →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aperçu camp -->
+  <section style="padding:clamp(24px,4vw,48px) clamp(16px,5vw,60px)">
+    <div class="s-inner">
+      <div style="background:linear-gradient(135deg,#FF6D00,#FF8F00,#FFD600);border-radius:24px;padding:clamp(32px,5vw,56px);position:relative;overflow:hidden;cursor:pointer" onclick="goPage('camp')">
+        <div style="position:absolute;top:0;right:0;font-size:80px;opacity:.12;line-height:1">☀️🏖️🌊</div>
+        <span style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.25);color:#fff;padding:6px 16px;border-radius:100px;font-size:11px;font-weight:800;margin-bottom:16px;border:1px solid rgba(255,255,255,.4)">☀️ NOUVEAU — Été 2026</span>
+        <h2 style="font-family:'Baloo 2',sans-serif;font-size:clamp(28px,4.5vw,48px);font-weight:800;color:#fff;margin-bottom:10px;position:relative">Camp d'été Kindergarten PV</h2>
+        <p style="color:rgba(255,255,255,.9);font-size:16px;margin-bottom:24px;position:relative;max-width:560px">Activités, sports, arts, aventure — un été inoubliable pour vos enfants dans un cadre sécurisé et encadré par notre équipe.</p>
+        <button class="btn-secondary" style="background:rgba(255,255,255,.92);border:none;font-weight:800">🏖 Découvrir le camp d'été →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="nl-section">
+    <div class="nl-inner">
+      <div class="nl-badge">📬 Newsletter</div>
+      <h2 class="nl-title">Restez connectés<br/>à la vie du Kindergarten !</h2>
+      <p class="nl-sub">Actualités, ateliers, événements — une fois par mois, directement dans votre boîte mail.</p>
+      <div class="nl-form" id="nl-form">
+        <input class="nl-input" id="nl-email" type="email" placeholder="votre@email.com"/>
+        <button class="nl-btn" onclick="nlSub()">S'abonner →</button>
+      </div>
+      <div class="nl-ok" id="nl-ok">🎉 Merci ! Vous recevrez nos prochaines actualités.</div>
+      <p class="nl-note">Aucun spam · Désinscription libre à tout moment</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div style="position:relative;max-width:700px;margin:0 auto">
+      <h2>Votre enfant a sa place<br/>chez nous ! 🌟</h2>
+      <p>Inscriptions ouvertes pour la rentrée 2026–2027. Places limitées.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-primary" style="font-size:16px;padding:15px 36px" onclick="openModal()">✏️ Inscrire mon enfant</button>
+        <button class="btn-secondary" style="font-size:16px;padding:15px 36px" onclick="goPage('camp')">🏖 Camp d'été</button>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /accueil -->
+
+<!-- ═══ NOS SERVICES ═══ -->
+<div class="page" id="page-services">
+  <section style="background:var(--rouge);padding:clamp(64px,9vw,110px) clamp(16px,5vw,60px) 0;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;opacity:.06;background-image:radial-gradient(circle,#fff 2px,transparent 2px);background-size:28px 28px"></div>
+    <div style="max-width:800px;margin:0 auto;position:relative">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);color:#fff;padding:6px 16px;border-radius:100px;font-size:11px;font-weight:800;margin-bottom:20px;border:1px solid rgba(255,255,255,.3)">🎨 Ce qu'on apprend ici</div>
+      <h1 style="font-family:'Baloo 2',sans-serif;font-size:clamp(38px,6vw,72px);font-weight:800;color:#fff;line-height:1.05;margin-bottom:16px">Nos services<br/>& activités.</h1>
+      <p style="font-size:clamp(15px,1.8vw,18px);color:rgba(255,255,255,.85);margin-bottom:clamp(40px,6vw,72px);max-width:520px">Un programme éducatif complet, ludique et adapté aux tout-petits haïtiens de 3 à 6 ans.</p>
+    </div>
+    <div style="height:60px;background:linear-gradient(to bottom,transparent,#fff);position:relative"></div>
+  </section>
+  <section class="section">
+    <div class="s-inner">
+      <div class="services-grid">
+        <div class="svc-card --rouge"><span class="svc-card__emoji">🎨</span><h3 class="svc-card__title">Arts plastiques</h3><p class="svc-card__text">Peinture, dessin, sculpture — les enfants explorent leur créativité à travers l'art haïtien et universel. La motricité fine se développe naturellement.</p></div>
+        <div class="svc-card --bleu"><span class="svc-card__emoji">🗣️</span><h3 class="svc-card__title">Créole & Français</h3><p class="svc-card__text">Apprentissage bilingue dès la maternelle. Comptines, histoires illustrées, conversations — deux langues, deux richesses pour votre enfant.</p></div>
+        <div class="svc-card --vert"><span class="svc-card__emoji">🔢</span><h3 class="svc-card__title">Mathématiques ludiques</h3><p class="svc-card__text">Compter, trier, comparer, mesurer — les bases mathématiques apprises par le jeu, la manipulation d'objets et les activités concrètes.</p></div>
+        <div class="svc-card --jaune"><span class="svc-card__emoji">🎵</span><h3 class="svc-card__title">Musique & Chant</h3><p class="svc-card__text">Chants haïtiens traditionnels, percussions, danse créole — la musique comme vecteur d'apprentissage, de mémoire et d'expression émotionnelle.</p></div>
+        <div class="svc-card --violet"><span class="svc-card__emoji">🌱</span><h3 class="svc-card__title">Sciences & Nature</h3><p class="svc-card__text">Observer, expérimenter, découvrir la nature haïtienne. Jardinage, animaux, météo — éveiller la curiosité scientifique dès le plus jeune âge.</p></div>
+        <div class="svc-card --orange"><span class="svc-card__emoji">🏃</span><h3 class="svc-card__title">Sport & Motricité</h3><p class="svc-card__text">Jeux collectifs, parcours moteurs, éducation physique adaptée — le développement du corps va de pair avec le développement de l'esprit.</p></div>
+        <div class="svc-card --rouge"><span class="svc-card__emoji">📖</span><h3 class="svc-card__title">Lecture & Éveil littéraire</h3><p class="svc-card__text">Albums, histoires, bibliothèque de classe — poser les bases d'une relation heureuse avec les livres et la lecture dès la maternelle.</p></div>
+        <div class="svc-card --bleu"><span class="svc-card__emoji">🤝</span><h3 class="svc-card__title">Vie sociale & Émotions</h3><p class="svc-card__text">Apprendre à vivre ensemble, gérer ses émotions, coopérer — des compétences essentielles pour toute la vie, apprises dès la maternelle.</p></div>
+        <div class="svc-card --vert"><span class="svc-card__emoji">🎓</span><h3 class="svc-card__title">Préparation au primaire</h3><p class="svc-card__text">Un programme rigoureux aligné sur les exigences du MENFP pour une transition sereine et confiante vers l'école primaire.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="cta-section">
+    <div style="position:relative;max-width:700px;margin:0 auto">
+      <h2>Envie d'en savoir plus ?</h2>
+      <p>Venez visiter notre école et rencontrer notre équipe.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-primary" onclick="openModal()">✏️ Inscrire mon enfant</button>
+        <button class="btn-secondary" onclick="goPage('contact')">📞 Nous contacter</button>
+      </div>
+    </div>
+  </section>
+</div><!-- /services -->
+
+<!-- ═══ CAMP D'ÉTÉ ═══ -->
+<div class="page" id="page-camp">
+  <section class="camp-hero">
+    <div class="camp-inner">
+      <div class="camp-tag">☀️ NOUVEAU · Été 2026</div>
+      <h1 class="camp-title">Camp d'été<br/>Kindergarten PV !</h1>
+      <p class="camp-sub">Un été inoubliable pour vos enfants ! Activités créatives, sports, aventures et amitié — tout dans un cadre sécurisé encadré par notre équipe passionnée.</p>
+      <div class="camp-dates">
+        <span class="camp-date-pill">📅 Session 1 : 6 – 24 juillet 2026</span>
+        <span class="camp-date-pill">📅 Session 2 : 27 juillet – 14 août 2026</span>
+        <span class="camp-date-pill">👶 3 – 10 ans</span>
+        <span class="camp-date-pill">🕗 7h30 – 16h30</span>
+      </div>
+      <div class="camp-grid">
+        <div class="camp-card"><span class="camp-card__emoji">🎨</span><h3 class="camp-card__title">Atelier Arts</h3><p class="camp-card__text">Peinture, dessin, crafts, art haïtien — une semaine entière dédiée à la créativité et à l'expression artistique.</p></div>
+        <div class="camp-card"><span class="camp-card__emoji">⚽</span><h3 class="camp-card__title">Sport & Jeux</h3><p class="camp-card__text">Football, volleyball, course, jeux collectifs — le sport pour développer l'esprit d'équipe et le fair-play.</p></div>
+        <div class="camp-card"><span class="camp-card__emoji">🌊</span><h3 class="camp-card__title">Journées Aventure</h3><p class="camp-card__text">Sorties, excursions, découverte de la nature haïtienne — des journées spéciales hors des murs pour explorer.</p></div>
+        <div class="camp-card"><span class="camp-card__emoji">🎭</span><h3 class="camp-card__title">Théâtre & Danse</h3><p class="camp-card__text">Jeux de rôle, petites pièces de théâtre, danse créole — la culture haïtienne au cœur des activités.</p></div>
+        <div class="camp-card"><span class="camp-card__emoji">🔬</span><h3 class="camp-card__title">Sciences Amusantes</h3><p class="camp-card__text">Expériences, observations, petits projets scientifiques — éveiller la curiosité et l'esprit scientifique.</p></div>
+        <div class="camp-card"><span class="camp-card__emoji">🍎</span><h3 class="camp-card__title">Cuisine & Nutrition</h3><p class="camp-card__text">Recettes simples, découverte des aliments haïtiens, nutrition — apprendre à manger sainement en s'amusant.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulaire inscription camp -->
+  <section class="section">
+    <div class="s-inner">
+      <div class="two-col" style="gap:56px">
+        <div>
+          <div class="deco-dots">
+            <div class="deco-dot" style="background:var(--orange)"></div>
+            <div class="deco-dot" style="background:var(--jaune)"></div>
+            <div class="deco-dot" style="background:var(--rouge)"></div>
+          </div>
+          <span class="s-eyebrow" style="color:var(--orange)">Pourquoi le camp</span>
+          <h2 class="s-title">Un été qui fait<br/>vraiment la différence</h2>
+          <p style="color:var(--texte-m);line-height:1.8;margin-bottom:14px;font-size:15px">Notre camp d'été n'est pas juste une garderie. C'est un programme structuré et joyeux qui permet à votre enfant de continuer à apprendre, à jouer et à créer des souvenirs inoubliables.</p>
+          <p style="color:var(--texte-m);line-height:1.8;margin-bottom:24px;font-size:15px">Encadré par les mêmes éducateurs de confiance de l'année scolaire, dans les mêmes locaux familiers — votre enfant est en sécurité et s'épanouit.</p>
+          <div style="background:var(--orange-p);border-radius:14px;padding:20px;border-left:4px solid var(--orange)">
+            <p style="font-family:'Baloo 2',sans-serif;font-size:15px;font-weight:800;color:var(--orange);margin-bottom:8px">📋 Informations pratiques</p>
+            <p style="font-size:13px;color:var(--texte-m);line-height:1.7">📍 44 Rue Clerveaux, Pétion-Ville<br/>🕗 7h30 – 16h30 · Lundi au Vendredi<br/>👶 3 à 10 ans · Places limitées<br/>🍱 Repas et goûter inclus<br/>📞 +509 22 30 2216</p>
+          </div>
+        </div>
+        <div class="camp-inscription">
+          <div id="camp-form-wrap">
+            <h3>📝 S'inscrire au Camp d'été</h3>
+            <div class="ci-grid">
+              <div class="ci-field"><label>Prénom de l'enfant *</label><input placeholder="Prénom"/></div>
+              <div class="ci-field"><label>Nom *</label><input placeholder="Nom"/></div>
+              <div class="ci-field"><label>Âge *</label><input placeholder="Ex. : 5 ans"/></div>
+              <div class="ci-field"><label>Session *</label>
+                <select>
+                  <option value="">— Choisir —</option>
+                  <option>Session 1 · 6 – 24 juillet 2026</option>
+                  <option>Session 2 · 27 juillet – 14 août 2026</option>
+                  <option>Les deux sessions</option>
+                </select>
+              </div>
+              <div class="ci-field ci-full"><label>Nom du parent / tuteur *</label><input placeholder="Nom complet"/></div>
+              <div class="ci-field"><label>Téléphone *</label><input type="tel" placeholder="+509 00 00 0000"/></div>
+              <div class="ci-field"><label>Email *</label><input type="email" placeholder="email@exemple.com"/></div>
+              <div class="ci-field ci-full"><label>Remarques / Allergies</label><textarea placeholder="Informations utiles sur votre enfant…" rows="3"></textarea></div>
+            </div>
+            <button class="btn-camp" onclick="campSubmit()">🏖 Confirmer l'inscription au camp →</button>
+          </div>
+          <div class="camp-ok" id="camp-ok">
+            <div class="camp-ok__icon">🎉☀️</div>
+            <h3 class="camp-ok__title">Inscription reçue !</h3>
+            <p class="camp-ok__text">Super ! Votre demande d'inscription au camp d'été a bien été enregistrée. Notre équipe vous contactera rapidement pour confirmer et communiquer les détails.</p>
+            <button onclick="campReset()" style="margin-top:18px;padding:11px 28px;background:linear-gradient(135deg,var(--rouge),var(--orange));color:#fff;border:none;border-radius:100px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif">Nouvelle inscription</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /camp -->
+
+<!-- ═══ À PROPOS ═══ -->
+<div class="page" id="page-apropos">
+  <section style="background:linear-gradient(135deg,var(--violet),var(--bleu));padding:clamp(64px,9vw,110px) clamp(16px,5vw,60px) 0;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;opacity:.06;background-image:radial-gradient(circle,#fff 2px,transparent 2px);background-size:28px 28px"></div>
+    <div style="max-width:800px;margin:0 auto;position:relative">
+      <h1 style="font-family:'Baloo 2',sans-serif;font-size:clamp(38px,6vw,72px);font-weight:800;color:#fff;line-height:1.05;margin-bottom:16px">Notre école,<br/>notre histoire.</h1>
+      <p style="font-size:clamp(15px,1.8vw,18px);color:rgba(255,255,255,.85);margin-bottom:clamp(40px,6vw,72px);max-width:520px">Une maternelle fondée avec passion pour les tout-petits de Pétion-Ville.</p>
+    </div>
+    <div style="height:60px;background:linear-gradient(to bottom,transparent,#fff);position:relative"></div>
+  </section>
+  <section class="section">
+    <div class="s-inner">
+      <div class="two-col">
+        <div class="big-illo --gradient"><span style="position:relative;z-index:1">🌟</span></div>
+        <div>
+          <div class="deco-dots"><div class="deco-dot" style="background:var(--violet)"></div><div class="deco-dot" style="background:var(--bleu)"></div><div class="deco-dot" style="background:var(--vert)"></div></div>
+          <h2 class="s-title">Une maternelle de<br/>cœur à Pétion-Ville</h2>
+          <p style="color:var(--texte-m);line-height:1.8;margin-bottom:14px;font-size:15px">Situé au 44 Rue Clerveaux à Pétion-Ville, le Kindergarten De Pétion-Ville offre une éducation préscolaire de qualité supérieure dans un environnement chaleureux, coloré et sécurisé.</p>
+          <p style="color:var(--texte-m);line-height:1.8;margin-bottom:14px;font-size:15px">Notre programme éducatif complet inclut l'éveil, l'apprentissage du créole et du français, les activités ludiques, l'art, la musique et la préparation à l'école primaire — toujours dans le respect des valeurs haïtiennes.</p>
+          <p style="color:var(--texte-m);line-height:1.8;font-size:15px">Reconnus par une note parfaite de 5 étoiles sur Google, nous sommes fiers de la confiance que les familles de Pétion-Ville nous accordent année après année.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">
+            <span style="background:var(--rouge-p);color:var(--rouge);padding:6px 14px;border-radius:100px;font-size:12px;font-weight:800">❤️ Bienveillance</span>
+            <span style="background:var(--vert-p);color:#1B5E20;padding:6px 14px;border-radius:100px;font-size:12px;font-weight:800">🌱 Épanouissement</span>
+            <span style="background:var(--bleu-p);color:#0D47A1;padding:6px 14px;border-radius:100px;font-size:12px;font-weight:800">🇭🇹 Valeurs haïtiennes</span>
+            <span style="background:var(--jaune-p);color:#E65100;padding:6px 14px;border-radius:100px;font-size:12px;font-weight:800">🏅 École de confiance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--gris">
+    <div class="s-inner">
+      <h2 class="s-title" style="text-align:center;margin-bottom:36px">Notre équipe pédagogique</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px">
+        <div style="background:#fff;border-radius:18px;padding:24px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.06)">
+          <div style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--rouge),var(--violet));display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px;box-shadow:0 4px 14px rgba(244,67,54,.3)">👩‍🏫</div>
+          <p style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;margin-bottom:4px">Direction</p>
+          <p style="font-size:12px;color:var(--texte-m)">Fondatrice & Directrice pédagogique</p>
+        </div>
+        <div style="background:#fff;border-radius:18px;padding:24px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.06)">
+          <div style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--bleu),var(--vert));display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px">🎨</div>
+          <p style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;margin-bottom:4px">Éducatrices spécialisées</p>
+          <p style="font-size:12px;color:var(--texte-m)">Maternelle & Préscolaire</p>
+        </div>
+        <div style="background:#fff;border-radius:18px;padding:24px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.06)">
+          <div style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--jaune));display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px">🎵</div>
+          <p style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;margin-bottom:4px">Animateurs</p>
+          <p style="font-size:12px;color:var(--texte-m)">Musique, sport & arts</p>
+        </div>
+        <div style="background:#fff;border-radius:18px;padding:24px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.06)">
+          <div style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--vert),var(--bleu));display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px">📋</div>
+          <p style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;margin-bottom:4px">Secrétariat</p>
+          <p style="font-size:12px;color:var(--texte-m)">Accueil & Administration</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="cta-section">
+    <div style="position:relative;max-width:700px;margin:0 auto">
+      <h2>Venez nous rendre visite !</h2>
+      <p>Découvrez nos locaux et rencontrez notre équipe.</p>
+      <button class="btn-primary" onclick="goPage('contact')">📞 Nous contacter</button>
+    </div>
+  </section>
+</div><!-- /apropos -->
+
+<!-- ═══ CONTACT ═══ -->
+<div class="page" id="page-contact">
+  <section style="background:linear-gradient(135deg,var(--vert),var(--bleu));padding:clamp(64px,9vw,110px) clamp(16px,5vw,60px) 0;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;opacity:.06;background-image:radial-gradient(circle,#fff 2px,transparent 2px);background-size:28px 28px"></div>
+    <div style="max-width:800px;margin:0 auto;position:relative">
+      <h1 style="font-family:'Baloo 2',sans-serif;font-size:clamp(38px,6vw,72px);font-weight:800;color:#fff;line-height:1.05;margin-bottom:16px">On est là<br/>pour vous ! 😊</h1>
+      <p style="font-size:clamp(15px,1.8vw,18px);color:rgba(255,255,255,.85);margin-bottom:clamp(40px,6vw,72px);max-width:520px">Notre équipe répond rapidement. Inscriptions, informations, visite — contactez-nous !</p>
+    </div>
+    <div style="height:60px;background:linear-gradient(to bottom,transparent,#fff);position:relative"></div>
+  </section>
+  <section class="section">
+    <div class="s-inner">
+      <div class="contact-grid">
+        <div class="contact-left">
+          <h2>Nous trouver</h2>
+          <div class="cinfo">
+            <div class="cinfo__icon" style="background:var(--rouge-p)">📍</div>
+            <div><p class="cinfo__label">Adresse</p><p class="cinfo__value">44 Rue Clerveaux<br/>Pétion-Ville, Haïti</p></div>
+          </div>
+          <div class="cinfo">
+            <div class="cinfo__icon" style="background:var(--vert-p)">📞</div>
+            <div><p class="cinfo__label">Téléphone</p><p class="cinfo__value">+509 22 30 2216</p></div>
+          </div>
+          <div class="cinfo">
+            <div class="cinfo__icon" style="background:var(--bleu-p)">🌐</div>
+            <div><p class="cinfo__label">Instagram</p><p class="cinfo__value"><a href="https://www.instagram.com/kindergartenpv/" target="_blank" rel="noopener" style="color:var(--bleu);font-weight:700">@kindergartenpv</a></p></div>
+          </div>
+          <div class="cinfo">
+            <div class="cinfo__icon" style="background:var(--jaune-p)">🕐</div>
+            <div><p class="cinfo__label">Horaires</p><p class="cinfo__value">Lun–Ven · 07h30 – 16h30<br/>Sam · 08h00 – 12h00</p></div>
+          </div>
+          <div class="social-row">
+            <a class="social-btn social-btn--ig" href="https://www.instagram.com/kindergartenpv/" target="_blank" rel="noopener">📷 @kindergartenpv</a>
+            <a class="social-btn social-btn--tel" href="tel:+50922302216">📞 Appeler</a>
+          </div>
+          <div style="margin-top:24px;background:linear-gradient(135deg,var(--rouge-p),var(--jaune-p));border-radius:14px;padding:20px;border-left:4px solid var(--rouge)">
+            <p style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;color:var(--rouge);margin-bottom:8px">🌈 École de confiance à Pétion-Ville</p>
+            <p style="font-size:13px;color:var(--texte-m)">Une maternelle reconnue par les familles de Pétion-Ville pour la qualité de son accueil et de son programme.</p>
+          </div>
+        </div>
+        <div class="contact-form-box">
+          <div id="cf-wrap">
+            <h3 class="cf-title">Nous écrire 💌</h3>
+            <div class="fg-row">
+              <div class="fg"><label>Prénom *</label><input placeholder="Marie"/></div>
+              <div class="fg"><label>Nom *</label><input placeholder="Pierre"/></div>
+            </div>
+            <div class="fg"><label>Email *</label><input type="email" placeholder="marie@email.com"/></div>
+            <div class="fg"><label>Téléphone</label><input type="tel" placeholder="+509 36 00 0000"/></div>
+            <div class="fg"><label>Objet</label>
+              <select>
+                <option>— Sélectionner —</option>
+                <option>Inscription scolaire 2026–2027</option>
+                <option>Camp d'été 2026</option>
+                <option>Visite de l'école</option>
+                <option>Information sur les niveaux</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="fg"><label>Message *</label><textarea placeholder="Votre message… 🌟"></textarea></div>
+            <button class="btn-cf" onclick="cfSubmit()">Envoyer le message →</button>
+          </div>
+          <div class="cf-ok" id="cf-ok">
+            <div class="cf-ok__icon">🌟✅</div>
+            <h3 class="cf-ok__title">Message reçu !</h3>
+            <p class="cf-ok__text">Notre équipe vous répond très rapidement. Merci de votre confiance !</p>
+            <button onclick="cfReset()" style="margin-top:16px;padding:10px 24px;background:linear-gradient(135deg,var(--rouge),var(--orange));color:#fff;border:none;border-radius:100px;font-size:14px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif">Envoyer un autre message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /contact -->
+
+<!-- ═══ MENTIONS ═══ -->
+<div class="page" id="page-mentions">
+  <div class="legal-h"><h1>Mentions légales</h1><p>Kindergarten De Pétion-Ville · Juin 2026</p></div>
+  <div class="legal-b">
+    <div class="legal-s"><h2>1. Éditeur</h2><p>Site édité par le <strong>Kindergarten De Pétion-Ville</strong>, école maternelle située au <strong>44 Rue Clerveaux, Pétion-Ville, Haïti</strong>. Tél. : +509 22 30 2216.</p></div>
+    <div class="legal-s"><h2>2. Conception & développement</h2><p>Site conçu et développé par <strong>SteFi Services</strong>, solutions numériques pour organisations haïtiennes.</p><div class="legal-badge">🌐 SteFi Services · Port-au-Prince, Haïti</div></div>
+    <div class="legal-s"><h2>3. Hébergement</h2><ul><li><strong>Vercel Inc.</strong> — San Francisco, CA, États-Unis</li></ul></div>
+    <div class="legal-s"><h2>4. Propriété intellectuelle</h2><p>Tout le contenu de ce site est la propriété du Kindergarten De Pétion-Ville. Toute reproduction sans autorisation est interdite.</p></div>
+    <div class="legal-s"><h2>5. Données personnelles</h2><p>Les données collectées via les formulaires sont utilisées uniquement pour traiter vos demandes. Elles ne sont jamais partagées avec des tiers.</p></div>
+    <div class="legal-s"><h2>6. Cookies</h2><p>Ce site n'utilise pas de cookies de traçage ou publicitaires.</p></div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer__top">
+    <div>
+      <div class="footer-logo-row">
+        <div class="footer-logo">🌟</div>
+        <div class="footer-name"><span>Kindergarten</span> De Pétion-Ville</div>
+      </div>
+      <p class="footer-tagline">École maternelle · Pétion-Ville<br/>44 Rue Clerveaux · Pétion-Ville · Haïti<br/>Préscolaire · 1ère & 2ème Année Fondamentale</p>
+      <a class="footer-stefi" href="#">🌐 Créé par SteFi Services</a>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <button onclick="goPage('accueil')">Accueil</button>
+      <button onclick="goPage('services')">Nos services</button>
+      <button onclick="goPage('camp')">🏖 Camp d'été</button>
+      <button onclick="goPage('apropos')">À propos</button>
+      <button onclick="goPage('contact')">Contact</button>
+    </div>
+    <div class="footer-col">
+      <h4>Inscriptions</h4>
+      <button onclick="openModal()">✏️ Inscrire mon enfant</button>
+      <button onclick="goPage('camp')">🏖 Camp d'été 2026</button>
+      <button onclick="goPage('contact')">📞 Nous contacter</button>
+      <button onclick="goPage('mentions')">Mentions légales</button>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:+50922302216">+509 22 30 2216</a>
+      <a href="https://www.instagram.com/kindergartenpv/" target="_blank" rel="noopener">📷 @kindergartenpv</a>
+      <a href="#">44 Rue Clerveaux, PV</a>
+      <a href="#">Lun–Ven · 7h30–16h30</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 Kindergarten De Pétion-Ville · Pétion-Ville, Haïti</span>
+    <span>Créé par <strong style="opacity:.7">SteFi Services</strong></span>
+    <button onclick="goPage('mentions')" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:11px;font-family:'Nunito',sans-serif;padding:0">Mentions légales</button>
+  </div>
+</footer>
+
+<!-- ═══ MODAL INSCRIPTION ═══ -->
+<div class="modal-bg" id="modal-bg" onclick="if(event.target.id==='modal-bg')closeModal()">
+  <div class="modal">
+    <div class="modal-top">
+      <div>
+        <h2 class="modal-title">✏️ Inscription 2026–2027</h2>
+        <p class="modal-sub">Kindergarten De Pétion-Ville · Rentrée scolaire</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="stepper">
+      <div class="sb"><div class="sb__line active" id="sb0"></div><div class="sb__lbl active" id="sl0">Enfant</div></div>
+      <div class="sb"><div class="sb__line" id="sb1"></div><div class="sb__lbl" id="sl1">Santé</div></div>
+      <div class="sb"><div class="sb__line" id="sb2"></div><div class="sb__lbl" id="sl2">Parent 1</div></div>
+      <div class="sb"><div class="sb__line" id="sb3"></div><div class="sb__lbl" id="sl3">Parent 2</div></div>
+      <div class="sb"><div class="sb__line" id="sb4"></div><div class="sb__lbl" id="sl4">Autorisations</div></div>
+    </div>
+
+    <!-- Étape 1 : Enfant -->
+    <div class="fs active" id="fs0">
+      <div class="ff-row">
+        <div class="ff"><label>Nom <span class="req">*</span></label><input placeholder="Nom de famille"/></div>
+        <div class="ff"><label>Prénom <span class="req">*</span></label><input placeholder="Prénom"/></div>
+      </div>
+      <div class="ff-row">
+        <div class="ff"><label>Date de naissance <span class="req">*</span></label><input type="date"/></div>
+        <div class="ff"><label>Genre</label><select><option value="">—</option><option>Fille</option><option>Garçon</option></select></div>
+      </div>
+      <div class="ff"><label>Niveau souhaité <span class="req">*</span></label>
+        <select>
+          <option value="">— Sélectionner —</option>
+          <option>Préscolaire (Maternelle)</option>
+          <option>1ère Année Fondamentale</option>
+          <option>2ème Année Fondamentale</option>
+        </select>
+      </div>
+      <div class="ff"><label>École précédente</label><input placeholder="Nom de l'école (si applicable)"/></div>
+    </div>
+
+    <!-- Étape 2 : Santé -->
+    <div class="fs" id="fs1">
+      <div class="ff"><label>Groupe sanguin</label><select><option value="">—</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Inconnu</option></select></div>
+      <div class="ff"><label>Allergies connues</label><textarea placeholder="Arachides, médicaments, aliments… ou Aucune"></textarea></div>
+      <div class="ff"><label>Notes médicales</label><textarea placeholder="Traitement en cours, besoin particulier, PAI…"></textarea></div>
+      <div class="ff-row">
+        <div class="ff"><label>Médecin traitant</label><input placeholder="Dr. Nom"/></div>
+        <div class="ff"><label>Tél. médecin</label><input placeholder="+509 00 00 0000"/></div>
+      </div>
+    </div>
+
+    <!-- Étape 3 : Parent 1 -->
+    <div class="fs" id="fs2">
+      <div class="ff-row">
+        <div class="ff"><label>Nom <span class="req">*</span></label><input placeholder="Nom"/></div>
+        <div class="ff"><label>Prénom <span class="req">*</span></label><input placeholder="Prénom"/></div>
+      </div>
+      <div class="ff"><label>Lien avec l'enfant</label><select><option>Parent</option><option>Tuteur légal</option><option>Grand-parent</option><option>Autre</option></select></div>
+      <div class="ff"><label>Email <span class="req">*</span></label><input type="email" placeholder="email@exemple.com"/></div>
+      <div class="ff-row">
+        <div class="ff"><label>Téléphone <span class="req">*</span></label><input type="tel" placeholder="+509 00 00 0000"/></div>
+        <div class="ff"><label>Profession</label><input placeholder="Profession"/></div>
+      </div>
+      <div class="ff"><label>Adresse</label><input placeholder="Rue, quartier, ville"/></div>
+    </div>
+
+    <!-- Étape 4 : Parent 2 + Urgence -->
+    <div class="fs" id="fs3">
+      <p class="fnote">Facultatifs mais fortement recommandés pour la sécurité de votre enfant.</p>
+      <div class="ff-row">
+        <div class="ff"><label>Nom parent 2</label><input placeholder="Nom"/></div>
+        <div class="ff"><label>Prénom parent 2</label><input placeholder="Prénom"/></div>
+      </div>
+      <div class="ff-row">
+        <div class="ff"><label>Email parent 2</label><input type="email" placeholder="email@exemple.com"/></div>
+        <div class="ff"><label>Tél. parent 2</label><input type="tel" placeholder="+509 00 00 0000"/></div>
+      </div>
+      <div class="fhr"></div>
+      <p class="fnote">🚨 Contact d'urgence</p>
+      <div class="ff-row">
+        <div class="ff"><label>Nom & prénom</label><input placeholder="Nom Prénom"/></div>
+        <div class="ff"><label>Lien</label><input placeholder="Oncle, voisine…"/></div>
+      </div>
+      <div class="ff"><label>Téléphone d'urgence</label><input type="tel" placeholder="+509 00 00 0000"/></div>
+    </div>
+
+    <!-- Étape 5 : Autorisations -->
+    <div class="fs" id="fs4">
+      <p class="fnote">Autorisations accordées à l'établissement pour votre enfant.</p>
+      <div class="fcheck"><input type="checkbox" id="a1"/><label for="a1"><strong>Droit à l'image</strong>J'autorise l'école à photographier/filmer mon enfant pour ses supports pédagogiques et de communication.</label></div>
+      <div class="fcheck"><input type="checkbox" id="a2"/><label for="a2"><strong>Sortie accompagnée</strong>J'autorise mon enfant à partir avec les personnes désignées à la fin des cours.</label></div>
+      <div class="fcheck"><input type="checkbox" id="a3"/><label for="a3"><strong>Acte médical d'urgence</strong>J'autorise le personnel soignant à prendre toute mesure d'urgence si je suis injoignable.</label></div>
+      <div class="fcheck"><input type="checkbox" id="a4"/><label for="a4"><strong>Sorties scolaires</strong>J'autorise mon enfant à participer aux sorties pédagogiques et activités hors école.</label></div>
+      <div class="fcheck"><input type="checkbox" id="a5"/><label for="a5"><strong>Camp d'été</strong>Je souhaite aussi recevoir les informations sur le camp d'été Kindergarten PV.</label></div>
+    </div>
+
+    <!-- Succès -->
+    <div class="enroll-ok" id="enroll-ok">
+      <div class="enroll-ok__icon">🌟🎉</div>
+      <h2 class="enroll-ok__title">Demande envoyée !</h2>
+      <p class="enroll-ok__text">Votre demande d'inscription a bien été reçue. Notre équipe vous contactera rapidement pour confirmer et vous communiquer les prochaines étapes.</p>
+      <button class="btn-primary" onclick="closeModal()">Fermer</button>
+    </div>
+
+    <div class="form-nav" id="form-nav">
+      <button class="btn-prev" id="btn-prev" onclick="prevStep()" style="visibility:hidden">← Retour</button>
+      <button class="btn-next-m" id="btn-next" onclick="nextStep()">Suivant →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── NAVIGATION ─────────────────────────────────────────────────
+function goPage(p){
+  document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+  document.querySelectorAll(".nav__link").forEach(b=>b.classList.remove("active"));
+  document.getElementById("page-"+p)?.classList.add("active");
+  document.getElementById("nl-"+p)?.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+  document.getElementById("navMobile").style.display="none";
+}
+function toggleMobile(){
+  const m=document.getElementById("navMobile");
+  m.style.display=m.style.display==="block"?"none":"block";
+}
+
+// ── NEWSLETTER ─────────────────────────────────────────────────
+function nlSub(){
+  const e=document.getElementById("nl-email");
+  if(!e?.value?.includes("@")){e.style.outline="2px solid var(--rouge)";e.focus();return;}
+  document.getElementById("nl-form").style.display="none";
+  document.getElementById("nl-ok").style.display="block";
+}
+
+// ── CONTACT ────────────────────────────────────────────────────
+function cfSubmit(){
+  document.getElementById("cf-wrap").style.display="none";
+  document.getElementById("cf-ok").style.display="block";
+}
+function cfReset(){
+  document.getElementById("cf-wrap").style.display="block";
+  document.getElementById("cf-ok").style.display="none";
+}
+
+// ── CAMP ───────────────────────────────────────────────────────
+function campSubmit(){
+  document.getElementById("camp-form-wrap").style.display="none";
+  document.getElementById("camp-ok").style.display="block";
+}
+function campReset(){
+  document.getElementById("camp-form-wrap").style.display="block";
+  document.getElementById("camp-ok").style.display="none";
+}
+
+// ── MODAL INSCRIPTION ──────────────────────────────────────────
+let step=0;
+const STEPS=["fs0","fs1","fs2","fs3","fs4"];
+
+function openModal(){
+  step=0;showStep(0);
+  document.getElementById("enroll-ok").style.display="none";
+  document.getElementById("form-nav").style.display="flex";
+  document.getElementById("modal-bg").classList.add("open");
+}
+function closeModal(){document.getElementById("modal-bg").classList.remove("open");}
+
+function showStep(n){
+  STEPS.forEach((s,i)=>{
+    document.getElementById(s).classList.toggle("active",i===n);
+    document.getElementById("sb"+i).classList.toggle("active",i<=n);
+    document.getElementById("sl"+i).classList.toggle("active",i===n);
+  });
+  document.getElementById("btn-prev").style.visibility=n===0?"hidden":"visible";
+  const bn=document.getElementById("btn-next");
+  if(n===STEPS.length-1){
+    bn.textContent="✓ Envoyer l'inscription";
+    bn.className="btn-send-m";
+    bn.onclick=submitEnroll;
+  } else {
+    bn.textContent="Suivant →";
+    bn.className="btn-next-m";
+    bn.onclick=nextStep;
+  }
+}
+function nextStep(){if(step<STEPS.length-1){step++;showStep(step);}}
+function prevStep(){if(step>0){step--;showStep(step);}}
+function submitEnroll(){
+  STEPS.forEach(s=>document.getElementById(s).classList.remove("active"));
+  document.getElementById("form-nav").style.display="none";
+  document.getElementById("enroll-ok").style.display="block";
+}
+</script>
+</body>
+</html>
